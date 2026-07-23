@@ -1,0 +1,16 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include SECURITY.md
+include RESUME_AND_INTERVIEW.md
+include VALIDATION_REPORT.md
+include RELEASE_CHECKLIST.md
+include GITHUB_UPLOAD_GUIDE.md
+include Makefile
+include Dockerfile
+include docker-compose.yml
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include benchmarks *.py *.json
+recursive-include tests *.py

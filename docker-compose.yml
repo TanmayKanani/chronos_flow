@@ -1,0 +1,11 @@
+services:
+  chronosflow:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - chronosflow-data:/data
+    restart: unless-stopped
+
+volumes:
+  chronosflow-data:

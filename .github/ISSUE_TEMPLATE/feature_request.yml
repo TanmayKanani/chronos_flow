@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a scheduler or worker-pool improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed design
+    validations:
+      required: true
+  - type: textarea
+    id: correctness
+    attributes:
+      label: Lifecycle, failure, and idempotency implications
+    validations:
+      required: true
