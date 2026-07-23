@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "date": "2026-07-23",
+    "database": "SQLite WAL",
+    "storage": "local ephemeral filesystem"
+  },
+  "priority_queue": {
+    "operations": 50000,
+    "put_ops_per_second": 324321.4,
+    "get_ops_per_second": 296681.1
+  },
+  "durable_scheduler": {
+    "jobs": 1000,
+    "workers": 8,
+    "submission_jobs_per_second": 257.2,
+    "end_to_end_jobs_per_second": 232.8,
+    "latency_ms": {
+      "mean": 576.09,
+      "p50": 663.23,
+      "p95": 1089.81,
+      "p99": 1192.25
+    }
+  }
+}
