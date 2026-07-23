@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronosflow-engine"
+version = "0.1.0"
+description = "A durable Python job scheduler with worker pools, retries, cron scheduling, idempotency, backpressure, and graceful shutdown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Tanmay Kanani"}]
+keywords = ["scheduler", "worker-pool", "job-queue", "cron", "retry", "dead-letter-queue", "lld", "system-design"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: System :: Distributed Computing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.115", "uvicorn>=0.30", "pydantic>=2.8"]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=5.0",
+  "ruff>=0.7",
+  "build>=1.2",
+  "twine>=5.1",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+chronosflow = "chronosflow.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/TanmayKanani/chronos_flow"
+Repository = "https://github.com/TanmayKanani/chronos_flow"
+Issues = "https://github.com/TanmayKanani/chronos_flow/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q --strict-markers --disable-warnings"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["chronosflow"]
+omit = ["src/chronosflow/api.py", "src/chronosflow/cli.py", "src/chronosflow/builtin_tasks.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "B"]
+ignore = ["B008"]
