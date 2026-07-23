@@ -25,7 +25,7 @@ jobs:
       - run: python -m pip install -e ".[dev,api]"
       - run: pytest --cov=chronosflow --cov-report=term-missing --cov-report=xml
       - if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: coverage.xml
           fail_ci_if_error: false
